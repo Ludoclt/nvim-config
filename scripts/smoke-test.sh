@@ -25,8 +25,7 @@ nvim --headless "+Lazy! $mode" +qa
 
 if [[ "${SMOKE_OFFLINE:-0}" != 1 ]]; then
   echo "==> treesitter parsers"
-  nvim --headless \
-    "+lua require('nvim-treesitter').install(LazyVim.opts('nvim-treesitter').ensure_installed):wait(600000)" +qa
+  (cd "$repo" && nvim --headless -c "luafile tests/install-parsers.lua")
   echo "==> Mason packages"
   (cd "$repo" && nvim --headless -c "luafile tests/install-tools.lua")
 fi
