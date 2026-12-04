@@ -48,7 +48,7 @@ mv ~/.local/share/nvim ~/.local/share/nvim.bak
 mv ~/.local/state/nvim ~/.local/state/nvim.bak
 mv ~/.cache/nvim ~/.cache/nvim.bak
 
-git clone git@github.com:Ludoclt/nvim-config.git ~/.config/nvim
+git clone https://github.com/Ludoclt/nvim-config.git ~/.config/nvim
 ~/.config/nvim/scripts/bootstrap.sh            # report missing system packages
 ~/.config/nvim/scripts/bootstrap.sh --install  # install them (zypper or pacman)
 nvim                                           # plugins install on first launch
@@ -59,16 +59,14 @@ first column of `scripts/packages.txt`).
 
 The terminal needs a [Nerd Font](https://www.nerdfonts.com/) for icons.
 
-## Keep machines in sync
+## Plugin updates
 
-Plugin versions live in `lazy-lock.json`, so do not run `:Lazy update`
-locally: it would make the machines drift apart. Instead:
-
-1. Every Monday, the `Update plugins` workflow updates all plugins, runs the
-   smoke test and opens a pull request with the new lockfile and the result.
-2. Merge it if the smoke test passed.
-3. On each machine: `~/.config/nvim/scripts/sync.sh` (pull, then install the
-   exact versions from the lockfile).
+Plugin versions live in `lazy-lock.json`, so every machine runs the same
+versions and the plugin update checker is off. Updates come from the
+`Update plugins` workflow: every Monday it updates all plugins, runs the smoke
+test and opens a pull request with the new lockfile and the test result.
+After a merge, `scripts/sync.sh` pulls and installs the exact versions from
+the lockfile; a local `:Lazy update` would make machines drift apart.
 
 Language servers and tools are installed by Mason on first use (`:Mason`).
 
@@ -123,8 +121,3 @@ projects. CI runs it on every push to `main` and on every pull request.
 
 `SMOKE_OFFLINE=1 scripts/smoke-test.sh` skips the downloads (parsers, Mason)
 and the checks that need them.
-
-## One-time GitHub setting
-
-For the weekly pull request: Settings > Actions > General > Workflow
-permissions > tick "Allow GitHub Actions to create and approve pull requests".
