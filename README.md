@@ -25,6 +25,9 @@ shared between my laptop (openSUSE Tumbleweed) and my desktop (Arch Linux).
 | Java                    | jdtls (needs a JDK 21+), java-debug, JUnit                  |
 | Rust                    | rust-analyzer (from rustup), rustfmt, codelldb, crates.nvim |
 | JSON, TOML              | schemas (SchemaStore), taplo                                |
+| Markdown                | marksman, rendering, browser preview, markdownlint          |
+| YAML                    | yaml-language-server with SchemaStore schemas               |
+| Docker                  | Dockerfile and compose language servers, hadolint           |
 
 Tests run from the editor through neotest (pytest, cargo test, JUnit).
 
@@ -85,7 +88,7 @@ from the file: `.clang-format` for C/C++, `.cmake-format.*` for CMake,
 `.verible-format` for Verilog, a VSG config for VHDL,
 `rustfmt.toml` or `Cargo.toml` for Rust, `ruff.toml` or a `pyproject.toml`
 with `[tool.ruff]`/`[tool.black]` for Python, a Prettier or Biome config for
-web files, `stylua.toml` for Lua. Other filetypes are
+web files, Markdown and YAML, `stylua.toml` for Lua. Other filetypes are
 not formatted on save. The rules are in `lua/config/format.lua`.
 
 - `<leader>cf` formats by hand, anywhere.
@@ -102,7 +105,7 @@ lazyvim.json             enabled LazyVim extras (:LazyExtras)
 lua/config/              options, keymaps, autocmds, AZERTY layer, format rule,
                          :Template command
 lua/plugins/             plugin specs, one file per area (cpp.lua, embedded.lua,
-                         hdl.lua, python.lua)
+                         hdl.lua, python.lua, markup.lua, editor.lua)
 templates/               files copied by :Template
 scripts/bootstrap.sh     system packages (scripts/packages.txt)
 scripts/sync.sh          pull + install locked plugin versions

@@ -164,6 +164,7 @@ A buffer is an open file, a window shows a buffer, a tab holds windows.
 | -------------------- | -------------------------------------------------- |
 | `<leader><space>`    | find files in the project                          |
 | `<leader>fr`         | recent files                                       |
+| `<leader>fp`         | switch project (restores its session)              |
 | `<leader>fc`         | find a file of this Neovim config                  |
 | `<leader>e`          | file explorer (`?` inside for its keys)            |
 | `<leader>,`          | switch buffer                                      |
@@ -343,8 +344,14 @@ Each language works the same way: diagnostics, `gd`, `K`, `<leader>ca`,
 | Java       | `<leader>cgs`    | go to the super method                                  |
 | Rust       | `<leader>cR`     | Rust code actions (here instead of renaming the file)   |
 | Rust       | `<leader>dr`     | pick a binary or test to debug                          |
+| Markdown   | `<leader>cp`     | preview in the browser (live)                           |
+| Markdown   | `<leader>um`     | toggle the rendering of headings, tables, checkboxes    |
 
 In `Cargo.toml`, crate versions are shown inline with the latest release.
+YAML files are checked against their schema when one is known (GitHub
+workflows, docker compose, Kubernetes, `.clang-format`...): completion and
+errors on keys. markdownlint only runs in projects with a markdownlint
+config.
 
 Tests run through neotest (pytest, cargo test, JUnit...):
 
