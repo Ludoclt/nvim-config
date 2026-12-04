@@ -1,7 +1,6 @@
 # nvim-config
 
-My Neovim configuration, built on [LazyVim](https://github.com/LazyVim/LazyVim),
-shared between my laptop (openSUSE Tumbleweed) and my desktop (Arch Linux).
+My Neovim configuration, built on [LazyVim](https://github.com/LazyVim/LazyVim).
 
 - **Cheat sheet** for daily and advanced use, with a learning path
   ([docs/CHEATSHEET.md](docs/CHEATSHEET.md)).
