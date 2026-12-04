@@ -20,7 +20,7 @@ shared between my laptop (openSUSE Tumbleweed) and my desktop (Arch Linux).
 | Embedded (Cortex-M...)  | clangd with cross compilers, OpenOCD, GDB remote debugging    | ready  |
 | Verilog / SystemVerilog | verible (lint, format, navigation), Verilator lint            | ready  |
 | VHDL                    | vhdl_ls (rust_hdl), VSG (format, style lint)                  | ready  |
-| Python, web, Java, C#, Rust |                                                           | next   |
+| Python, web, Java, Rust |                                                             | next   |
 
 How to use them day to day: [docs/CHEATSHEET.md](docs/CHEATSHEET.md), section
 "Build and debug".
@@ -79,7 +79,7 @@ from the file: `.clang-format` for C/C++, `.cmake-format.*` for CMake,
 `.verible-format` for Verilog, a VSG config for VHDL,
 `rustfmt.toml` or `Cargo.toml` for Rust, `ruff.toml` or a `pyproject.toml`
 with `[tool.ruff]`/`[tool.black]` for Python, a Prettier or Biome config for
-web files, `stylua.toml` for Lua, `.csharpierrc` for C#. Other filetypes are
+web files, `stylua.toml` for Lua. Other filetypes are
 not formatted on save. The rules are in `lua/config/format.lua`.
 
 - `<leader>cf` formats by hand, anywhere.
