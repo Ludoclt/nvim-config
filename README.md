@@ -13,17 +13,23 @@ shared between my laptop (openSUSE Tumbleweed) and my desktop (Arch Linux).
 
 ## Languages
 
-| Language                | Language server, tools                                        | Status |
-| ----------------------- | ------------------------------------------------------------- | ------ |
-| C / C++                 | clangd, clang-format, codelldb; make and CMake tasks          | ready  |
-| CMake                   | neocmakelsp, cmakelint, cmake-format                          | ready  |
-| Embedded (Cortex-M...)  | clangd with cross compilers, OpenOCD, GDB remote debugging    | ready  |
-| Verilog / SystemVerilog | verible (lint, format, navigation), Verilator lint            | ready  |
-| VHDL                    | vhdl_ls (rust_hdl), VSG (format, style lint)                  | ready  |
-| Python, web, Java, Rust |                                                             | next   |
+| Language                | Language server, tools                                      |
+| ----------------------- | ----------------------------------------------------------- |
+| C / C++                 | clangd, clang-format, codelldb; make and CMake tasks        |
+| CMake                   | neocmakelsp, cmakelint, cmake-format                        |
+| Embedded (Cortex-M...)  | clangd with cross compilers, OpenOCD, GDB remote debugging  |
+| Verilog / SystemVerilog | verible (lint, format, navigation), Verilator lint          |
+| VHDL                    | vhdl_ls (rust_hdl), VSG (format, style lint)                |
+| Python                  | basedpyright, ruff (lint, format), debugpy, venv selection  |
+| JavaScript / TypeScript | vtsls, ESLint, Prettier                                     |
+| Java                    | jdtls (needs a JDK 21+), java-debug, JUnit                  |
+| Rust                    | rust-analyzer (from rustup), rustfmt, codelldb, crates.nvim |
+| JSON, TOML              | schemas (SchemaStore), taplo                                |
 
-How to use them day to day: [docs/CHEATSHEET.md](docs/CHEATSHEET.md), section
-"Build and debug".
+Tests run from the editor through neotest (pytest, cargo test, JUnit).
+
+How to use them day to day: [docs/CHEATSHEET.md](docs/CHEATSHEET.md), sections
+"Build and debug" and "Languages and tests".
 
 ### Project templates
 
@@ -96,7 +102,7 @@ lazyvim.json             enabled LazyVim extras (:LazyExtras)
 lua/config/              options, keymaps, autocmds, AZERTY layer, format rule,
                          :Template command
 lua/plugins/             plugin specs, one file per area (cpp.lua, embedded.lua,
-                         hdl.lua)
+                         hdl.lua, python.lua)
 templates/               files copied by :Template
 scripts/bootstrap.sh     system packages (scripts/packages.txt)
 scripts/sync.sh          pull + install locked plugin versions
