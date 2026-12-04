@@ -37,7 +37,7 @@ trim() { sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' <<<"$1"; }
 # true when version $1 >= $2
 version_ge() { [[ "$(printf '%s\n%s\n' "$2" "$1" | sort -V | head -n1)" == "$2" ]]; }
 
-missing=() outdated=()
+missing=() outdated=() todo=()
 while IFS= read -r line; do
   [[ "$line" =~ ^[[:space:]]*(#|$) ]] && continue
   IFS='|' read -r -a field <<<"$line"
@@ -50,7 +50,10 @@ while IFS= read -r line; do
 
   if [[ "$check" == !* ]]; then
     if bash -c "${check#!}" >/dev/null 2>&1; then
-      printf '  ok       %-20s %s\n' "$package" "$purpose"
+      printf '  ok       %-20s %s\n' "${package#-}" "$purpose"
+    elif [[ "$package" == - ]]; then
+      printf '  TODO     %-20s %s\n' "" "$purpose"
+      todo+=("$purpose")
     else
       printf '  MISSING  %-20s %s\n' "$package" "$purpose"
       missing+=("$package")
@@ -80,7 +83,13 @@ if ((${#outdated[@]})); then
   echo "Update the system first ($pm), or install a newer build of these by hand."
 fi
 
+if ((${#todo[@]})); then
+  echo "To do by hand:"
+  printf '  %s\n' "${todo[@]}"
+fi
+
 if ((${#missing[@]} == 0)); then
+  ((${#todo[@]})) && exit 1
   echo "All packages are installed. Next: start nvim (plugins install on first launch)."
   exit 0
 fi
