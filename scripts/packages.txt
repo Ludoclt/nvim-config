@@ -51,3 +51,4 @@ java | java | java-21-openjdk-devel | jdk21-openjdk | 21 | JDK for the Java lang
 rust | rustup | rustup | rustup | | Rust toolchain manager
 rust | !cargo --version | - | - | | Rust toolchain: run `rustup default stable`
 rust | !rust-analyzer --version | - | - | | rust-analyzer: run `rustup component add rust-analyzer`
+rust | !test -d "$(rustc --print sysroot)/lib/rustlib/src/rust/library" | - | - | | std sources for rust-analyzer: run `rustup component add rust-src`
