@@ -325,7 +325,47 @@ Diagnostics come from several tools, each named in the message:
   (VHDL). VSG's fixes are applied even when issues it cannot fix remain:
   those stay as `vsg` diagnostics.
 
-## 10. Terminal, sessions, toggles
+## 10. Languages and tests
+
+Each language works the same way: diagnostics, `gd`, `K`, `<leader>ca`,
+`<leader>cr` from section 6. These keys are specific to one language:
+
+| Language   | Keys             | Does                                                    |
+| ---------- | ---------------- | ------------------------------------------------------- |
+| Python     | `<leader>cv`     | pick the interpreter / venv (a `.venv` is used by default) |
+| Python     | `<leader>dPt`    | debug the test method under the cursor (`<leader>dPc`: class) |
+| TypeScript | `gD`             | go to the source definition (not the `.d.ts`)           |
+| TypeScript | `gR`             | references to the current file                          |
+| TypeScript | `<leader>cM`     | add missing imports                                     |
+| TypeScript | `<leader>cD`     | fix all diagnostics                                     |
+| Java       | `<leader>co`     | organize imports                                        |
+| Java       | `<leader>cxv`    | extract variable (`<leader>cxc`: constant)              |
+| Java       | `<leader>cgs`    | go to the super method                                  |
+| Rust       | `<leader>cR`     | Rust code actions (here instead of renaming the file)   |
+| Rust       | `<leader>dr`     | pick a binary or test to debug                          |
+
+In `Cargo.toml`, crate versions are shown inline with the latest release.
+
+Tests run through neotest (pytest, cargo test, JUnit...):
+
+<!-- check: global -->
+| Keys           | Does                                                     |
+| -------------- | -------------------------------------------------------- |
+| `<leader>tr`   | run the nearest test                                     |
+| `<leader>tt`   | run the tests of the file                                |
+| `<leader>tT`   | run all test files                                       |
+| `<leader>tl`   | run the last test again                                  |
+| `<leader>td`   | debug the nearest test                                   |
+| `<leader>ts`   | test summary (tree of tests and results)                 |
+| `<leader>to`   | output of the test under the cursor                      |
+| `<leader>tO`   | output panel                                             |
+| `<leader>tw`   | watch: rerun the file's tests on every save              |
+| `<leader>tS`   | stop                                                     |
+
+`)t` / `(t` move between TODO comments, not tests: tests are listed in the
+summary (`<leader>ts`).
+
+## 11. Terminal, sessions, toggles
 
 <!-- check: global -->
 | Keys               | Does                                                  |
@@ -349,7 +389,7 @@ Diagnostics come from several tools, each named in the message:
 
 In the terminal, press `<Esc>` twice to get Normal mode (to scroll or copy).
 
-## 11. Advanced
+## 12. Advanced
 
 ### Repeat and jump back
 

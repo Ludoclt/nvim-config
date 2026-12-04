@@ -15,3 +15,7 @@ end
 -- Format on save stays enabled globally, but lua/config/format.lua turns it off
 -- for buffers whose project has no formatter config (see README).
 vim.g.autoformat = true
+
+-- Python language server for the LazyVim python extra: basedpyright (a
+-- pyright fork with better defaults and more checks) instead of pyright.
+vim.g.lazyvim_python_lsp = "basedpyright"

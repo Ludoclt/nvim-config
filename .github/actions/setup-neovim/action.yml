@@ -13,5 +13,9 @@ runs:
         sudo apt-get install -y -q ripgrep fd-find gdb gdbserver bear verilator
         sudo ln -sf "$(command -v fdfind)" /usr/local/bin/fd
         npm install -g tree-sitter-cli
+        # jdtls needs Java 21+ (the runner's default is older); rust-analyzer
+        # comes from rustup.
+        echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+        rustup component add rust-analyzer rust-src
         /opt/nvim-linux-x86_64/bin/nvim --version | head -n1
         tree-sitter --version

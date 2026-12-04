@@ -102,10 +102,6 @@ M.rules = {
       ".vsg.json",
     },
   },
-  {
-    filetypes = { "cs" },
-    files = { ".csharpierrc", ".csharpierrc.json", ".csharpierrc.yaml" },
-  },
 }
 
 local function contains(file, patterns)

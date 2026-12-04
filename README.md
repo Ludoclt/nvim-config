@@ -13,17 +13,23 @@ shared between my laptop (openSUSE Tumbleweed) and my desktop (Arch Linux).
 
 ## Languages
 
-| Language                | Language server, tools                                        | Status |
-| ----------------------- | ------------------------------------------------------------- | ------ |
-| C / C++                 | clangd, clang-format, codelldb; make and CMake tasks          | ready  |
-| CMake                   | neocmakelsp, cmakelint, cmake-format                          | ready  |
-| Embedded (Cortex-M...)  | clangd with cross compilers, OpenOCD, GDB remote debugging    | ready  |
-| Verilog / SystemVerilog | verible (lint, format, navigation), Verilator lint            | ready  |
-| VHDL                    | vhdl_ls (rust_hdl), VSG (format, style lint)                  | ready  |
-| Python, web, Java, C#, Rust |                                                           | next   |
+| Language                | Language server, tools                                      |
+| ----------------------- | ----------------------------------------------------------- |
+| C / C++                 | clangd, clang-format, codelldb; make and CMake tasks        |
+| CMake                   | neocmakelsp, cmakelint, cmake-format                        |
+| Embedded (Cortex-M...)  | clangd with cross compilers, OpenOCD, GDB remote debugging  |
+| Verilog / SystemVerilog | verible (lint, format, navigation), Verilator lint          |
+| VHDL                    | vhdl_ls (rust_hdl), VSG (format, style lint)                |
+| Python                  | basedpyright, ruff (lint, format), debugpy, venv selection  |
+| JavaScript / TypeScript | vtsls, ESLint, Prettier                                     |
+| Java                    | jdtls (needs a JDK 21+), java-debug, JUnit                  |
+| Rust                    | rust-analyzer (from rustup), rustfmt, codelldb, crates.nvim |
+| JSON, TOML              | schemas (SchemaStore), taplo                                |
 
-How to use them day to day: [docs/CHEATSHEET.md](docs/CHEATSHEET.md), section
-"Build and debug".
+Tests run from the editor through neotest (pytest, cargo test, JUnit).
+
+How to use them day to day: [docs/CHEATSHEET.md](docs/CHEATSHEET.md), sections
+"Build and debug" and "Languages and tests".
 
 ### Project templates
 
@@ -48,7 +54,7 @@ mv ~/.local/share/nvim ~/.local/share/nvim.bak
 mv ~/.local/state/nvim ~/.local/state/nvim.bak
 mv ~/.cache/nvim ~/.cache/nvim.bak
 
-git clone git@github.com:Ludoclt/nvim-config.git ~/.config/nvim
+git clone https://github.com/Ludoclt/nvim-config.git ~/.config/nvim
 ~/.config/nvim/scripts/bootstrap.sh            # report missing system packages
 ~/.config/nvim/scripts/bootstrap.sh --install  # install them (zypper or pacman)
 nvim                                           # plugins install on first launch
@@ -59,16 +65,14 @@ first column of `scripts/packages.txt`).
 
 The terminal needs a [Nerd Font](https://www.nerdfonts.com/) for icons.
 
-## Keep machines in sync
+## Plugin updates
 
-Plugin versions live in `lazy-lock.json`, so do not run `:Lazy update`
-locally: it would make the machines drift apart. Instead:
-
-1. Every Monday, the `Update plugins` workflow updates all plugins, runs the
-   smoke test and opens a pull request with the new lockfile and the result.
-2. Merge it if the smoke test passed.
-3. On each machine: `~/.config/nvim/scripts/sync.sh` (pull, then install the
-   exact versions from the lockfile).
+Plugin versions live in `lazy-lock.json`, so every machine runs the same
+versions and the plugin update checker is off. Updates come from the
+`Update plugins` workflow: every Monday it updates all plugins, runs the smoke
+test and opens a pull request with the new lockfile and the test result.
+After a merge, `scripts/sync.sh` pulls and installs the exact versions from
+the lockfile; a local `:Lazy update` would make machines drift apart.
 
 Language servers and tools are installed by Mason on first use (`:Mason`).
 
@@ -81,7 +85,7 @@ from the file: `.clang-format` for C/C++, `.cmake-format.*` for CMake,
 `.verible-format` for Verilog, a VSG config for VHDL,
 `rustfmt.toml` or `Cargo.toml` for Rust, `ruff.toml` or a `pyproject.toml`
 with `[tool.ruff]`/`[tool.black]` for Python, a Prettier or Biome config for
-web files, `stylua.toml` for Lua, `.csharpierrc` for C#. Other filetypes are
+web files, `stylua.toml` for Lua. Other filetypes are
 not formatted on save. The rules are in `lua/config/format.lua`.
 
 - `<leader>cf` formats by hand, anywhere.
@@ -98,7 +102,7 @@ lazyvim.json             enabled LazyVim extras (:LazyExtras)
 lua/config/              options, keymaps, autocmds, AZERTY layer, format rule,
                          :Template command
 lua/plugins/             plugin specs, one file per area (cpp.lua, embedded.lua,
-                         hdl.lua)
+                         hdl.lua, python.lua)
 templates/               files copied by :Template
 scripts/bootstrap.sh     system packages (scripts/packages.txt)
 scripts/sync.sh          pull + install locked plugin versions
@@ -123,8 +127,3 @@ projects. CI runs it on every push to `main` and on every pull request.
 
 `SMOKE_OFFLINE=1 scripts/smoke-test.sh` skips the downloads (parsers, Mason)
 and the checks that need them.
-
-## One-time GitHub setting
-
-For the weekly pull request: Settings > Actions > General > Workflow
-permissions > tick "Allow GitHub Actions to create and approve pull requests".
