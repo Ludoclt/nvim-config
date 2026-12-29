@@ -37,14 +37,15 @@ function t.wait(ms, cond)
 end
 
 --- Whether an executable needed by a check is there. Missing tools fail the
---- check, except offline (SMOKE_OFFLINE=1) where they are only skipped.
+--- check, except offline (SMOKE_OFFLINE=1) or when tests/install-tools.lua
+--- could not download them from upstream: then they are only skipped.
 ---@param name string check name
 ---@param exe string
 function t.has(name, exe)
   if vim.fn.executable(exe) == 1 then
     return true
   end
-  if t.offline then
+  if t.offline or vim.list_contains(t.skipped_tools, exe) then
     t.skip(name, exe .. " not installed")
   else
     t.check(name, false, exe .. " not installed")
@@ -54,6 +55,8 @@ end
 
 t.offline = vim.env.SMOKE_OFFLINE == "1"
 t.repo = vim.fn.stdpath("config")
+local skipped_file = vim.fs.joinpath(vim.fn.stdpath("state"), "smoke-skipped-tools")
+t.skipped_tools = vim.fn.filereadable(skipped_file) == 1 and vim.fn.readfile(skipped_file) or {}
 t.samples = vim.fs.joinpath(t.repo, "tests", "samples")
 
 --- Copy tests/samples/{name} into a fresh temporary directory and cd there.

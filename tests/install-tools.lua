@@ -3,6 +3,11 @@
 -- Mason's background installs:
 --   nvim --headless -c "luafile tests/install-tools.lua"
 
+-- Packages whose download may fail upstream without failing the run: the
+-- registry pins jdtls to an Eclipse snapshot that gets deleted after a while.
+-- The checks that need them are skipped, see t.has in tests/smoke.lua.
+local optional = { jdtls = true }
+
 local function main()
   require("lazy").load({ plugins = { "mason.nvim", "mason-lspconfig.nvim" } })
   local registry = require("mason-registry")
@@ -48,6 +53,14 @@ local function main()
     end
     refreshed = true
   end))
+  -- Quitting Neovim mid-install can leave the package directory without its
+  -- executables: Mason then calls the package installed and never repairs it.
+  local bin_dir = vim.fs.joinpath(vim.fn.stdpath("data"), "mason", "bin")
+  local function missing_bins(pkg)
+    return vim.tbl_filter(function(bin)
+      return vim.fn.executable(vim.fs.joinpath(bin_dir, bin)) == 0
+    end, vim.tbl_keys(pkg.spec.bin or {}))
+  end
   local function busy()
     for _, pkg in ipairs(packages) do
       if pkg:is_installing() then
@@ -73,26 +86,35 @@ local function main()
   -- earlier Neovim that quit mid-install leaves a lockfile behind, and the
   -- install then fails: retry those with force.
   settle()
+  local errors = {}
   for _, pkg in ipairs(packages) do
-    if not pkg:is_installed() then
+    if not pkg:is_installed() or #missing_bins(pkg) > 0 then
       io.stdout:write("installing " .. pkg.name .. " (forced)\n")
-      pkg:install({ force = true })
+      pkg:install({ force = true }, function(success, err)
+        errors[pkg.name] = not success and tostring(err) or nil
+      end)
     end
   end
   settle()
 
-  local bin_dir = vim.fs.joinpath(vim.fn.stdpath("data"), "mason", "bin")
+  local skipped = {}
   for _, pkg in ipairs(packages) do
+    local err = errors[pkg.name]
     if not pkg:is_installed() then
-      failed[#failed + 1] = pkg.name .. " (see :MasonLog)"
+      if optional[pkg.name] and err and err:find("Failed to download file", 1, true) then
+        skipped[#skipped + 1] = pkg.name
+        local prefix = vim.env.GITHUB_ACTIONS and "::warning::" or "warning: "
+        io.stdout:write(("\n%s%s: download failed upstream, its checks are skipped\n"):format(prefix, pkg.name))
+      else
+        failed[#failed + 1] = ("%s (%s)"):format(pkg.name, err or "see :MasonLog")
+      end
     else
-      for bin in pairs(pkg.spec and pkg.spec.bin or {}) do
-        if vim.fn.executable(vim.fs.joinpath(bin_dir, bin)) == 0 then
-          failed[#failed + 1] = ("%s (%s not in mason/bin)"):format(pkg.name, bin)
-        end
+      for _, bin in ipairs(missing_bins(pkg)) do
+        failed[#failed + 1] = ("%s (%s not in mason/bin)"):format(pkg.name, bin)
       end
     end
   end
+  vim.fn.writefile(skipped, vim.fs.joinpath(vim.fn.stdpath("state"), "smoke-skipped-tools"))
 
   if #failed > 0 then
     io.stdout:write("Mason install failed: " .. table.concat(failed, ", ") .. "\n")
