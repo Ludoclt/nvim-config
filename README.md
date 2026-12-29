@@ -104,7 +104,8 @@ lazyvim.json             enabled LazyVim extras (:LazyExtras)
 lua/config/              options, keymaps, autocmds, AZERTY layer, format rule,
                          :Template command
 lua/plugins/             plugin specs, one file per area (cpp.lua, embedded.lua,
-                         hdl.lua, python.lua, markup.lua, editor.lua)
+                         hdl.lua, python.lua, markup.lua, editor.lua,
+                         colorscheme.lua)
 templates/               files copied by :Template
 scripts/bootstrap.sh     system packages (scripts/packages.txt)
 scripts/sync.sh          pull + install locked plugin versions
