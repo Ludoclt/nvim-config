@@ -5,6 +5,9 @@ return function(t)
 
   check("config loaded on VeryLazy", package.loaded["config.azerty"] ~= nil)
 
+  check("colorscheme is dracula", vim.g.colors_name == "dracula", tostring(vim.g.colors_name))
+  check(":Tutor is available", vim.fn.exists(":Tutor") == 2)
+
   local missing = {}
   for _, plugin in ipairs(require("lazy").plugins()) do
     if not plugin._.installed and plugin.enabled ~= false and plugin.cond ~= false then

@@ -30,7 +30,7 @@ require("lazy").setup({
     version = false, -- always use the latest git commit
     -- version = "*", -- try installing the latest stable version for plugins that support semver
   },
-  install = { colorscheme = { "tokyonight", "habamax" } },
+  install = { colorscheme = { "dracula", "habamax" } },
   -- lazy-lock.json is the source of truth for both machines: updates come from
   -- the weekly CI pull request, then `scripts/sync.sh` on each machine.
   checker = { enabled = false },
@@ -44,7 +44,6 @@ require("lazy").setup({
         -- "netrwPlugin",
         "tarPlugin",
         "tohtml",
-        "tutor",
         "zipPlugin",
       },
     },
